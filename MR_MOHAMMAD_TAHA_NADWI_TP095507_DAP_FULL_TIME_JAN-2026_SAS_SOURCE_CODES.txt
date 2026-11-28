@@ -1,0 +1,1699 @@
+/*******************************************************
+Name : Mr Mohammad Taha Nadwi 
+Job Position : Junior Data Scientist
+Program Name : my_dap_project_TP095507.sas
+Description : 4 - 5 lines
+Date First Written : Thu,12-Mar-2026
+Date Last Updated : Tue,05-May-2026
+Projrect Folder Name : MYDAP_PROJECT_JAN2026
+Library Name : LIB95507 (sas permanent library or user-defined library)
+*********************************************************/
+
+/* 4.3.1 Extract the training dataset's metadata and data dictionary */
+
+PROC CONTENTS DATA = LIB95507.TRAINING_DS;
+
+RUN;
+
+/* 6.1.1 Univariate Analysis of the Categorical Variable - qualification/ */
+
+TITLE 'Univariate Analysis of the Categorical Variable - qualification/';
+
+FOOTNOTE ' ----- End ----- ';
+
+PROC FREQ DATA = LIB95507.TRAINING_DS;
+
+TABLE qualification;
+
+RUN;
+
+
+/* 6.1.2 Univariate Analysis of the Categorical Variable - loan_location/ */
+
+TITLE 'Univariate Analysis of the Categorical Variable - loan_location/';
+
+FOOTNOTE ' ----- End ----- ';
+
+PROC FREQ DATA = LIB95507.TRAINING_DS;
+
+TABLE loan_location;
+
+RUN;
+
+
+/* 6.1.3 Univariate Analysis of the Categorical Variable - employment/ */
+
+TITLE 'Univariate Analysis of the Categorical Variable - employment/';
+
+FOOTNOTE ' ----- End ----- ';
+
+PROC FREQ DATA = LIB95507.TRAINING_DS;
+
+TABLE employment;
+
+RUN;
+
+/* 6.2.1 Univariate Analysis of the Continuous Variable - loan_amount/ */
+
+TITLE 'Univariate Analysis of the Continuous Variable - loan_amount/';
+
+FOOTNOTE ' ----- End ----- ';
+
+PROC MEANS DATA= LIB95507.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+
+VAR loan_amount; 
+
+RUN;
+
+
+/* 6.2.2 Univariate Analysis of the Continuous Variable - guarantee_income/ */
+
+TITLE 'Univariate Analysis of the Continuous Variable - guarantee_income/';
+
+FOOTNOTE ' ----- End ----- ';
+
+PROC MEANS DATA= LIB95507.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+
+VAR guarantee_income; 
+
+RUN;
+
+
+/* 6.2.3 Univariate Analysis of the Continuous variable - candidate_income*/
+
+TITLE 'Univariate Analysis of the Continuous variable: candidate_income';
+
+FOOTNOTE '-----END-----';
+ 
+PROC MEANS DATA = LIB95507.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+ 
+VAR candidate_income;
+ 
+RUN;
+
+
+
+/* 6.3.1. Bivariate Analysis of the variables - (Categorical-gender vs Categorical-loan_location) */
+
+TITLE1 'Bivariate Analysis of the Variables';
+
+TITLE2 '(Categorical-gender Vs Categorical-loan_location)';
+
+FOOTNOTE ' ----- End ----- ';
+
+PROC FREQ DATA = LIB95507.TRAINING_DS;
+
+TABLE gender * loan_location/
+
+PLOTS = FREQPLOT ( TWOWAY = STACKED SCALE = GROUPPCT );
+
+RUN;
+
+/* 6.3.2. Bivariate Analysis of the variables - (Categorical-marital_status Vs Categorical-qualification) */
+
+TITLE1 'Bivariate Analysis of the Variables';
+
+TITLE2 '(Categorical-marital_status Vs Categorical-qualification)';
+
+FOOTNOTE ' ----- End ----- ';
+
+PROC FREQ DATA = LIB95507.TRAINING_DS;
+
+TABLE marital_status * qualification/
+
+PLOTS = FREQPLOT ( TWOWAY = STACKED SCALE = GROUPPCT );
+
+RUN;
+
+
+/* 6.3.3. Bivariate Analysis of the variables - (Categorical-employment Vs Categorical-gender) */
+
+TITLE1 'Bivariate Analysis of the Variables';
+
+TITLE2 '(Categorical-employment Vs Categorical-gender)';
+
+FOOTNOTE ' ----- End ----- ';
+
+PROC FREQ DATA = LIB95507.TRAINING_DS;
+
+TABLE employment * gender/
+
+PLOTS = FREQPLOT ( TWOWAY = STACKED SCALE = GROUPPCT );
+
+RUN;
+
+
+/* Bivariate Analysis of the Variables : Categorical variable(gender) vs Continuous variable(loan_amount) */
+
+TITLE1 'Bivariate Analysis of the Variables';
+
+TITLE2 'Categorical variable(gender) vs Continuous variable(loan_amount)';
+
+FOOTNOTE ' ----- End ----- ';
+
+PROC MEANS DATA = LIB95507.TRAINING_DS;
+
+CLASS gender; /* This is a Categorical variable */
+
+VAR loan_amount; /*This is a Numeric/Continuous variable */
+
+RUN;
+
+
+
+/* Bivariate Analysis of the Variables :
+(Categorical variable-loan_location vs Continuous variable(candidate_income) */
+
+TITLE1 'Bivariate Analysis of the Variables';
+
+TITLE2 '(Categorical variable-loan_location vs Continuous variable(candidate_income)';
+
+PROC MEANS DATA = LIB95507.TRAINING_DS;
+
+CLASS loan_location; /* This is a Categorical variable */
+
+VAR candidate_income; /*This is a Numeric/Continuous variable */
+
+RUN;
+
+
+/* Bivariate Analysis of the Variables :
+(Categorical variable-employment vs Continuous variable(guarantee_income) */
+
+TITLE1 'Bivariate Analysis of the Variables';
+
+TITLE2 '(Categorical variable-employment vs Continuous variable(guarantee_income)';
+
+PROC MEANS DATA = LIB95507.TRAINING_DS;
+
+CLASS employment; /* This is a Categorical variable */
+
+VAR guarantee_income; /*This is a Numeric/Continuous variable */
+
+RUN;
+
+
+
+/* 6.1.1 Univariate Analysis of the Categorical Variable using SAS MACRO */
+
+OPTIONS MCOMPILENOTE=ALL;
+
+%MACRO MACRO_UVACV(ptitle, pds, pcate);
+
+TITLE &ptitle;
+
+FOOTNOTE ' -----End----- ';
+
+PROC FREQ DATA = &pds;
+
+TABLE &pcate;
+
+RUN;
+
+%MEND MACRO_UVACV;
+
+ /* Call the MACRO MACRO_UVACV */
+
+%MACRO_UVACV('Univariate Analysis of the Categorical Variable:family_members',
+
+LIB95507.TESTING_DS,family_members);
+
+%MACRO_UVACV('Univariate Analysis of the Categorical Variable:marital_status',
+
+LIB95507.TESTING_DS, marital_status);
+
+%MACRO_UVACV('Univariate Analysis of the Categorical Variable:loan_history',
+
+LIB95507.TESTING_DS, loan_history);
+
+
+
+
+
+/* 6.2.1 Univariate Analysis of the Continuous variables using SAS MACRO*/
+
+OPTIONS MCOMPILENOTE=ALL;
+
+%MACRO MACRO_UVA_CONTIV(ptitle,pds,pconti_vari);
+
+TITLE &ptitle;
+
+FOOTNOTE '-----END-----';
+
+PROC MEANS DATA = &pds N NMISS MIN MAX MEAN MEDIAN STD;
+
+VAR &pconti_vari;
+
+RUN;
+
+%MEND MACRO_UVA_CONTIV;
+
+
+/* 6.2.1 Call the MACRO - MACRO_UVA_CONTIV */
+
+%MACRO_UVA_CONTIV('Univariate Analysis of the Continuous variable - loan_duration',
+
+LIB95507.TESTING_DS,loan_duration);
+
+%MACRO_UVA_CONTIV('Univariate Analysis of the Continuous variable - candidate_income',
+
+LIB95507.TESTING_DS,candidate_income);
+
+%MACRO_UVA_CONTIV('Univariate Analysis of the Continuous variable - loan_amount',
+
+LIB95507.TESTING_DS,loan_amount);
+
+
+/* 6.3.1. Bivariate Analysis of the variables - (Categorical variable vs Categorical variable) */
+
+OPTIONS MCOMPILENOTE=ALL;
+
+%MACRO MACRO_BVACATE_CATE(ptitle1,ptitle2,pds,pcatevari1,pcatevari2);
+
+TITLE1 &ptitle1;
+
+TITLE2 &ptitle2;
+
+FOOTNOTE ' ----- End ----- ';
+
+PROC FREQ DATA = &pds;
+
+TABLE &pcatevari1 * &pcatevari2/
+
+PLOTS = FREQPLOT ( TWOWAY = STACKED SCALE = GROUPPCT );
+
+RUN;
+
+%MEND MACRO_BVACATE_CATE;
+
+ /* Call the MACRO_BVACATE_CATE*/
+
+%MACRO_BVACATE_CATE('Bivariate Analysis of the variables : ', 
+
+'(Categorical variable vs Categorical variable)', 
+
+LIB95507.TESTING_DS, loan_location, gender);
+
+%MACRO_BVACATE_CATE('Bivariate Analysis of the variables : ', 
+
+'(Categorical variable vs Categorical variable)', 
+
+LIB95507.TESTING_DS, gender, loan_history);
+
+%MACRO_BVACATE_CATE('Bivariate Analysis of the variables : ', 
+
+'(Categorical variable vs Categorical variable)', 
+
+LIB95507.TESTING_DS, loan_location, marital_status);
+
+/* Bivariate Analysis of the variables - (Categorical variable vs Continuous variable)
+using the SAS MACRO */
+OPTIONS MCOMPILENOTE=ALL;
+
+%MACRO MACRO_CATEVCONTI(ptitle1,ptitle2,pds, pcatevari, pcontivari);
+
+TITLE1 &ptitle1;
+
+TITLE2 &ptitle2;
+
+PROC MEANS DATA = &pds;
+
+CLASS &pcatevari; /* This is a Categorical variable */
+
+VAR &pcontivari; /*This is a Numeric/Continuous variable */
+
+RUN;
+
+%MEND MACRO_CATEVCONTI;
+
+%MACRO_CATEVCONTI('Bivariate Analysis of the variables',
+
+'Categorical variable vs Continuous variable',
+
+LIB95507.TESTING_DS,
+
+loan_location,
+
+loan_amount);
+
+%MACRO_CATEVCONTI('Bivariate Analysis of the variables',
+
+'Categorical variable vs Continuous variable',
+
+LIB95507.TESTING_DS,
+
+gender,
+
+candidate_income);
+
+%MACRO_CATEVCONTI('Bivariate Analysis of the variables',
+
+'Categorical variable vs Continuous variable',
+
+LIB95507.TESTING_DS,
+
+marital_status,
+
+loan_amount);
+
+
+/* 7.1.2 Impute the missing values found in the Categorical variables of LIB95507.TRAINING_DS
+7.1.2.1 Impute the missing values found in the Categorical variable - gender */
+
+TITLE1 'STEP 1: Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '         without gender data ';
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.gender IS MISSING OR l.gender eq '');
+
+QUIT;
+
+TITLE1 'STEP 2: Count the total number of applicants who submitted their loan applications';
+
+TITLE2 'without gender data ';
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.gender IS MISSING OR l.gender eq '' );
+
+QUIT;
+
+
+TITLE1 'STEP 3: Get the statistical data: Gender-wise and save the statistics in a temporary dataset';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TRAINING_GENDER_DS AS
+
+SELECT l.gender AS gender,
+
+COUNT(*) AS counts
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.gender IS NOT MISSING OR l.gender ne '' )
+
+GROUP BY l.gender;
+QUIT;
+
+TITLE1 'STEP 4: Find the MOD value';
+
+PROC SQL;
+
+SELECT lo.gender as gender from 
+
+LIB95507.TRAINING_GENDER_DS lo
+
+WHERE lo.counts EQ (SELECT MAX(li.counts) AS highest_count
+
+					FROM LIB95507.TRAINING_GENDER_DS li);
+
+/* The above sub-program is find the mod value (highest count) value */
+QUIT;
+
+TITLE1 'STEP 5.1: Create a backup copy';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TRAINING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS;
+
+QUIT;
+
+TITLE1 'STEP 5.2: Impute the missing values found in the Categorical variable - gender';
+
+PROC SQL;
+
+UPDATE LIB95507.TRAINING_DS
+
+SET gender = ( SELECT lo.gender as gender
+
+				FROM LIB95507.TRAINING_GENDER_DS lo	
+				
+				WHERE lo.counts eq ( SELECT MAX(li.counts) AS highest_count
+				
+									 FROM LIB95507.TRAINING_GENDER_DS li ) )
+									 
+/* The above sub-program is find the mod value (highest count) value */
+
+WHERE ( gender IS MISSING OR gender eq '' );
+
+QUIT;
+
+
+
+TITLE1 'STEP 5.3: (AI) Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '        without gender data '; 
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.gender IS MISSING OR l.gender eq '' );
+
+QUIT;
+ 
+TITLE1 'STEP 5.4: (AI) Count the total number of applicants who submitted their loan applications';
+
+TITLE2 '        without gender data '; 
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.gender IS MISSING OR l.gender eq '' );
+
+QUIT;
+
+
+
+/* Impute the missing values found in the Categorical variable - family_members */
+
+TITLE1 'STEP 1.0 List the details of the loan applicants submitted their ';
+
+TITLE2 'loan application without family_member count';
+
+FOOTNOTE '------ End ------';
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.family_members IS MISSING OR l.family_members eq '' );
+
+QUIT;
+
+
+TITLE1 'STEP 2.0 Count the total number of the loan applicants submitted their ';
+
+TITLE2 'loan application without family_member count';
+
+FOOTNOTE '----- End -----';
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Loan Applicants'
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.family_members IS MISSING OR l.family_members eq'' );
+
+QUIT;
+
+TITLE1 'STEP 3.0 Display the value found in the 1st and 2nd position in the family_members variable data.';
+
+PROC SQL;
+
+SELECT l.family_members Label = 'Family Members Count',
+
+SUBSTR(l.family_members,1,1) Label = 'The value found in the 1st position',
+
+SUBSTR(l.family_members,2,1) Label = 'The value found in the 2nd position'
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.family_members eq '3+' );
+
+QUIT;
+
+
+TITLE 'STEP 4.0 Create a back up copy';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TRAINING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS;
+
+QUIT;
+
+
+TITLE 'STEP 5.0 Replace 3+ with 3';
+
+PROC SQL;
+
+UPDATE LIB95507.TRAINING_DS
+
+SET family_members = SUBSTR(family_members,1,1)
+
+WHERE ( family_members eq '3+');
+
+QUIT;
+
+
+TITLE 'STEP 6.0 Save the statistics in a temporary dataset';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TRAINING_FM_DS AS
+
+SELECT l.family_members AS family_members,
+
+           COUNT(*) AS counts
+           
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.family_members IS NOT MISSING OR l.family_members ne '' )
+
+GROUP BY l.family_members;
+
+QUIT;
+
+
+TITLE 'STEP 7.0 Find the MoD value';
+
+PROC SQL;
+
+SELECT lo.family_members AS family_members_mod_value
+
+FROM LIB95507.TRAINING_FM_DS lo
+
+WHERE lo.counts eq ( SELECT MAX(li.counts) AS highest_count
+
+FROM LIB95507.TRAINING_FM_DS li ) ;
+
+/*The above is a sub-program to find the highest count value */
+
+QUIT;
+
+
+TITLE 'STEP 7.1 Create a back up copy';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TRAINING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS;
+
+QUIT;
+
+
+TITLE '7.2: Impute the missing values found in the Categorical variable - family_members';
+
+PROC SQL;
+
+UPDATE LIB95507.TRAINING_DS
+
+SET family_members = ( SELECT lo.family_members AS family_members_mod_value
+
+FROM LIB95507.TRAINING_FM_DS lo
+
+WHERE lo.counts eq ( SELECT MAX(li.counts) AS highest_count
+
+FROM LIB95507.TRAINING_FM_DS li ) )
+
+/*The above is a sub-program to find the highest count value */
+
+WHERE ( family_members IS MISSING OR family_members eq '' );
+
+QUIT;
+
+
+
+TITLE1 'STEP 7.3 (AI) List the details of the loan applicants submitted their ';
+
+TITLE2 'loan application without family_member count';
+
+FOOTNOTE '-----End-----';
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.family_members IS MISSING OR l.family_members eq '' );
+
+QUIT;
+
+/*7.1.2.1 Impute the missing values found in the Categorical variable - marital_status */
+
+TITLE1 'STEP 1: Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '         without their marital_status ';
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.marital_status IS MISSING OR l.marital_status eq '');
+
+QUIT;
+
+TITLE1 'STEP 2: Count the total number of applicants who submitted their loan applications';
+
+TITLE2 'without marital_status data ';
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.marital_status IS MISSING OR l.marital_status eq '' );
+
+QUIT;
+
+
+TITLE1 'STEP 3: Get the statistical data: marital_status-wise and save the statistics in a temporary dataset';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TRAINING_marital_status_DS AS
+
+SELECT l.marital_status AS marital_status,
+
+COUNT(*) AS counts
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.marital_status IS NOT MISSING OR l.marital_status ne '' )
+
+GROUP BY l.marital_status;
+QUIT;
+
+TITLE1 'STEP 4: Find the MOD value';
+
+PROC SQL;
+
+SELECT lo.marital_status as marital_status from 
+
+LIB95507.TRAINING_marital_status_DS lo
+
+WHERE lo.counts EQ (SELECT MAX(li.counts) AS highest_count
+
+					FROM LIB95507.TRAINING_marital_status_DS li);
+
+/* The above sub-program is find the mod value (highest count) value */
+QUIT;
+
+TITLE1 'STEP 5.1: Create a backup copy';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TRAINING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS;
+
+QUIT;
+
+TITLE1 'STEP 5.2: Impute the missing values found in the Categorical variable - marital_status';
+
+PROC SQL;
+
+UPDATE LIB95507.TRAINING_DS
+
+SET marital_status = ( SELECT lo.marital_status as marital_status
+
+				FROM LIB95507.TRAINING_marital_status_DS lo	
+				
+				WHERE lo.counts eq ( SELECT MAX(li.counts) AS highest_count
+				
+									 FROM LIB95507.TRAINING_marital_status_DS li ) )
+									 
+/* The above sub-program is find the mod value (highest count) value */
+
+WHERE ( marital_status IS MISSING OR marital_status eq '' );
+
+QUIT;
+
+
+
+TITLE1 'STEP 5.3: (AI) Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '        without marital_status data '; 
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.marital_status IS MISSING OR l.marital_status eq '' );
+
+QUIT;
+ 
+TITLE1 'STEP 5.4: (AI) Count the total number of applicants who submitted their loan applications';
+
+TITLE2 '        without marital_status data '; 
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.marital_status IS MISSING OR l.marital_status eq '' );
+
+QUIT;
+
+
+/*7.1.2 Impute the missing values found in the Continuous variables of LIB95507. TRAINING_DS
+7.1.2.1 Impute the missing values found in the Continuous variable – loan_amount
+*/
+TITLE1 'STEP 1: Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '		without loan-amount ';
+
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.loan_amount IS MISSING OR l.loan_amount eq . );
+
+QUIT;
+
+
+TITLE1 'STEP 2: Count the total number of applicants who submitted their loan applications';
+
+TITLE2 'without loan_amount ';
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.loan_amount IS MISSING OR l.loan_amount eq . );
+
+QUIT;
+
+
+TITLE 'STEP 2.1 Create a back up copy';
+ 	
+PROC SQL;
+ 
+CREATE TABLE LIB95507.TRAINING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS;
+ 
+QUIT;
+ 
+ 
+TITLE 'STEP 3.0: Impute the missing values found inside the continuous variable - loan_amount';
+ 
+PROC STDIZE DATA = LIB95507.TRAINING_DS REPONLY
+
+	METHOD = MEAN OUT = LIB95507.TRAINING_DS;
+
+	VAR loan_amount;
+
+QUIT;
+ 
+ 
+TITLE1 'STEP 4.0: (AI) Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '        without loan_amount ';
+ 
+PROC SQL;
+ 
+SELECT *
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.loan_amount IS MISSING OR l.loan_amount eq . );
+ 
+QUIT;
+
+
+
+/*7.1.2.1 Impute the missing values found in the Continuous variable – loan_duration
+*/
+TITLE1 'STEP 1: Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '		without loan_duration ';
+
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.loan_duration IS MISSING OR l.loan_duration eq . );
+
+QUIT;
+
+
+TITLE1 'STEP 2: Count the total number of applicants who submitted their loan applications';
+
+TITLE2 'without loan_duration ';
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.loan_duration IS MISSING OR l.loan_duration eq . );
+
+QUIT;
+
+
+/*  'STEP 2.1 Create a back up copy  */
+ 
+PROC SQL;
+ 
+CREATE TABLE LIB95507.TRAINING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TRAINING_DS;
+ 
+QUIT;
+ 
+ 
+TITLE 'STEP 3.0: Impute the missing values found inside the continuous variable - loan_duration';
+ 
+PROC STDIZE DATA = LIB95507.TRAINING_DS REPONLY
+
+	METHOD = MEAN OUT = LIB95507.TRAINING_DS;
+
+	VAR loan_duration;
+
+QUIT;
+ 
+ 
+TITLE1 'STEP 4.0: (AI) Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '        without loan_duration ';
+ 
+PROC SQL;
+ 
+SELECT *
+
+FROM LIB95507.TRAINING_DS l
+
+WHERE ( l.loan_duration IS MISSING OR l.loan_duration eq . );
+ 
+QUIT;
+
+
+/*7.1.2 Impute the missing values found in the Continuous variables of LIB95507. TESTING_DS*/
+
+
+/*7.1.2.1 Impute the missing values found in the Categorical variable - gender */
+
+TITLE1 'STEP 1: Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '         without gender data ';
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.gender IS MISSING OR l.gender eq '');
+
+QUIT;
+
+TITLE1 'STEP 2: Count the total number of applicants who submitted their loan applications';
+
+TITLE2 'without gender data ';
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.gender IS MISSING OR l.gender eq '' );
+
+QUIT;
+
+
+TITLE1 'STEP 3: Get the statistical data: Gender-wise and save the statistics in a temporary dataset';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TESTING_GENDER_DS AS
+
+SELECT l.gender AS gender,
+
+COUNT(*) AS counts
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.gender IS NOT MISSING OR l.gender ne '' )
+
+GROUP BY l.gender;
+QUIT;
+
+TITLE1 'STEP 4: Find the MOD value';
+
+PROC SQL;
+
+SELECT lo.gender as gender from 
+
+LIB95507.TESTING_GENDER_DS lo
+
+WHERE lo.counts EQ (SELECT MAX(li.counts) AS highest_count
+
+					FROM LIB95507.TESTING_GENDER_DS li);
+
+/* The above sub-program is find the mod value (highest count) value */
+QUIT;
+
+TITLE1 'STEP 5.1: Create a backup copy';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TESTING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TESTING_DS;
+
+QUIT;
+
+TITLE1 'STEP 5.2: Impute the missing values found in the Categorical variable - gender';
+
+PROC SQL;
+
+UPDATE LIB95507.TESTING_DS
+
+SET gender = ( SELECT lo.gender as gender
+
+				FROM LIB95507.TESTING_GENDER_DS lo	
+				
+				WHERE lo.counts eq ( SELECT MAX(li.counts) AS highest_count
+				
+									 FROM LIB95507.TESTING_GENDER_DS li ) )
+									 
+/* The above sub-program is find the mod value (highest count) value */
+
+WHERE ( gender IS MISSING OR gender eq '' );
+
+QUIT;
+
+
+
+TITLE1 'STEP 5.3: (AI) Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '        without gender data '; 
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.gender IS MISSING OR l.gender eq '' );
+
+QUIT;
+ 
+TITLE1 'STEP 5.4: (AI) Count the total number of applicants who submitted their loan applications';
+
+TITLE2 '        without gender data '; 
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.gender IS MISSING OR l.gender eq '' );
+
+QUIT;
+
+
+
+/* Impute the missing values found in the Categorical variable - family_members */
+
+TITLE1 'STEP 1.0 List the details of the loan applicants submitted their ';
+
+TITLE2 'loan application without family_member count';
+
+FOOTNOTE '------ End ------';
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.family_members IS MISSING OR l.family_members eq '' );
+
+QUIT;
+
+
+TITLE1 'STEP 2.0 Count the total number of the loan applicants submitted their ';
+
+TITLE2 'loan application without family_member count';
+
+FOOTNOTE '----- End -----';
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Loan Applicants'
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.family_members IS MISSING OR l.family_members eq'' );
+
+QUIT;
+
+TITLE1 'STEP 3.0 Display the value found in the 1st and 2nd position in the family_members variable data.';
+
+PROC SQL;
+
+SELECT l.family_members Label = 'Family Members Count',
+
+SUBSTR(l.family_members,1,1) Label = 'The value found in the 1st position',
+
+SUBSTR(l.family_members,2,1) Label = 'The value found in the 2nd position'
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.family_members eq '3+' );
+
+QUIT;
+
+
+TITLE 'STEP 4.0 Create a back up copy';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TESTING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TESTING_DS;
+
+QUIT;
+
+
+TITLE 'STEP 5.0 Replace 3+ with 3';
+
+PROC SQL;
+
+UPDATE LIB95507.TESTING_DS
+
+SET family_members = SUBSTR(family_members,1,1)
+
+WHERE ( family_members eq '3+');
+
+QUIT;
+
+
+TITLE 'STEP 6.0 Save the statistics in a temporary dataset';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TESTING_FM_DS AS
+
+SELECT l.family_members AS family_members,
+
+           COUNT(*) AS counts
+           
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.family_members IS NOT MISSING OR l.family_members ne '' )
+
+GROUP BY l.family_members;
+
+QUIT;
+
+
+TITLE 'STEP 7.0 Find the MoD value';
+
+PROC SQL;
+
+SELECT lo.family_members AS family_members_mod_value
+
+FROM LIB95507.TESTING_FM_DS lo
+
+WHERE lo.counts eq ( SELECT MAX(li.counts) AS highest_count
+
+FROM LIB95507.TESTING_FM_DS li ) ;
+
+/*The above is a sub-program to find the highest count value */
+
+QUIT;
+
+
+TITLE 'STEP 7.1 Create a back up copy';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TESTING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TESTING_DS;
+
+QUIT;
+
+
+TITLE 'STEP 7.2: Impute the missing values found in the Categorical variable - family_members';
+
+PROC SQL;
+
+UPDATE LIB95507.TESTING_DS
+
+SET family_members = ( SELECT lo.family_members AS family_members_mod_value
+
+FROM LIB95507.TESTING_FM_DS lo
+
+WHERE lo.counts eq ( SELECT MAX(li.counts) AS highest_count
+
+FROM LIB95507.TESTING_FM_DS li ) )
+
+/*The above is a sub-program to find the highest count value */
+
+WHERE ( family_members IS MISSING OR family_members eq '' );
+
+QUIT;
+
+
+
+TITLE1 'STEP 7.3 (AI) List the details of the loan applicants submitted their ';
+
+TITLE2 'loan application without family_member count';
+
+FOOTNOTE '-----End-----';
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.family_members IS MISSING OR l.family_members eq '' );
+
+QUIT;
+
+/* Impute the missing values found in the Categorical variable - EMPLOYMENT */
+
+TITLE1 'STEP 1: Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '         without their employment ';
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.employment IS MISSING OR l.employment eq '');
+
+QUIT;
+
+TITLE1 'STEP 2: Count the total number of applicants who submitted their loan applications';
+
+TITLE2 'without employment data ';
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.employment IS MISSING OR l.employment eq '' );
+
+QUIT;
+
+
+TITLE1 'STEP 3: Get the statistical data: marital_status-wise and save the statistics in a temporary dataset';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TESTING_employment_DS AS
+
+SELECT l.employment AS employment,
+
+COUNT(*) AS counts
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.employment IS NOT MISSING OR l.employment ne '' )
+
+GROUP BY l.employment;
+QUIT;
+
+TITLE1 'STEP 4: Find the MOD value';
+
+PROC SQL;
+
+SELECT lo.employment as employment from 
+
+LIB95507.TESTING_employment_DS lo
+
+WHERE lo.counts EQ (SELECT MAX(li.counts) AS highest_count
+
+					FROM LIB95507.TESTING_employment_DS li);
+
+/* The above sub-program is to find the mod value (highest count) value */
+QUIT;
+
+TITLE1 'STEP 5.1: Create a backup copy';
+
+PROC SQL;
+
+CREATE TABLE LIB95507.TESTING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TESTING_DS;
+
+QUIT;
+
+TITLE1 'STEP 5.2: Impute the missing values found in the Categorical variable - employment';
+
+PROC SQL;
+
+UPDATE LIB95507.TESTING_DS
+SET employment = ( SELECT lo.employment as employment
+
+				FROM LIB95507.TESTING_employment_DS lo	
+				
+				WHERE lo.counts eq ( SELECT MAX(li.counts) AS highest_count
+				
+									 FROM LIB95507.TESTING_employment_DS li ) )
+									 
+/* The above sub-program is find the mod value (highest count) value */
+
+WHERE ( employment IS MISSING OR employment eq '' );
+
+QUIT;
+
+
+
+TITLE1 'STEP 5.3: (AI) Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '        without employment data '; 
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.employment IS MISSING OR l.employment eq '' );
+
+QUIT;
+ 
+TITLE1 'STEP 5.4: (AI) Count the total number of applicants who submitted their loan applications';
+
+TITLE2 '        without employment data '; 
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.employment IS MISSING OR l.employment eq '' );
+
+QUIT;
+
+
+/*7.1.2 Impute the missing values found in the Continuous variables of LIB95507. TESTING_DS
+7.1.2.1 Impute the missing values found in the Continuous variable – loan_amount
+*/
+TITLE1 'STEP 1: Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '		without loan-amount ';
+
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.loan_amount IS MISSING OR l.loan_amount eq . );
+
+QUIT;
+
+
+TITLE1 'STEP 2: Count the total number of applicants who submitted their loan applications';
+=
+TITLE2 'without loan_amount ';
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.loan_amount IS MISSING OR l.loan_amount eq . );
+
+QUIT;
+
+
+/*  'STEP 2.1 Create a back up copy  */
+ 
+PROC SQL;
+ 
+CREATE TABLE LIB95507.TESTING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TESTING_DS;
+ 
+QUIT;
+ 
+ 
+TITLE 'STEP 3.0: Impute the missing values found inside the continuous variable - loan_amount'; 
+ 
+PROC STDIZE DATA = LIB95507.TESTING_DS REPONLY
+
+	METHOD = MEAN OUT = LIB95507.TESTING_DS;
+
+	VAR loan_amount;
+
+QUIT;
+ 
+ 
+TITLE1 'STEP 4.0: (AI) Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '        without loan_amount ';
+ 
+PROC SQL;
+ 
+SELECT *
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.loan_amount IS MISSING OR l.loan_amount eq . );
+ 
+QUIT;
+
+
+
+/*7.1.2.1 Impute the missing values found in the Continuous variable – loan_duration
+*/
+TITLE1 'STEP 1: Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '		without loan_duration ';
+
+
+PROC SQL;
+
+SELECT *
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.loan_duration IS MISSING OR l.loan_duration eq . );
+
+QUIT;
+
+
+TITLE1 'STEP 2: Count the total number of applicants who submitted their loan applications';
+
+TITLE2 'without loan_duration ';
+
+PROC SQL;
+
+SELECT COUNT(*) Label = 'Number of Applicants'
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.loan_duration IS MISSING OR l.loan_duration eq . );
+
+QUIT;
+
+
+/*  'STEP 2.1 Create a back up copy  */
+ 
+PROC SQL;
+ 
+CREATE TABLE LIB95507.TESTING_BK_DS AS
+
+SELECT *
+
+FROM LIB95507.TESTING_DS;
+ 
+QUIT;
+ 
+ 
+TITLE 'STEP 3.0: Impute the missing values found inside the continuous variable - loan_duration';
+ 
+PROC STDIZE DATA = LIB95507.TESTING_DS REPONLY
+
+	METHOD = MEAN OUT = LIB95507.TESTING_DS;
+
+	VAR loan_duration;
+
+QUIT;
+ 
+ 
+TITLE1 'STEP 4.0: (AI) Find the details of the applicants who submitted their loan applications';
+
+TITLE2 '        without loan_duration ';
+ 
+PROC SQL;
+ 
+SELECT *
+
+FROM LIB95507.TESTING_DS l
+
+WHERE ( l.loan_duration IS MISSING OR l.loan_duration eq . );
+ 
+QUIT;
+
+  
+ 
+ 
+/* 8.1 Model creation using the logistic reg algorithm and prediction */
+ 
+
+
+PROC LOGISTIC DATA = LIB95507.TRAINING_DS OUTMODEL = LIB95507.TRAINING_DS_LR_MODEL;
+
+CLASS /* List below all the categorical variables */
+
+gender
+marital_status
+family_members
+qualification
+employment
+loan_history
+loan_location;
+
+
+MODEL loan_approval_status = /* loan_approval_status is a dependant variable */
+/* List below all the categorical and continuous variables (independant variables ) */
+gender
+marital_status
+family_members
+qualification
+employment
+loan_history
+loan_location
+candidate_income
+guarantee_income
+loan_amount
+loan_duration
+;
+
+OUTPUT OUT = LIB95507.TRAINING_DS P = PPRED_PROB;
+RUN;
+
+
+/* 8.2 Prediction of the Loan Approval Statuses using the logistic regression model */
+
+PROC LOGISTIC INMODEL = LIB95507.TRAINING_DS_LR_MODEL; /*This is the logistic regression model created in 8.1 */
+
+SCORE DATA = LIB95507.TESTING_DS /*Testing dataset*/
+
+OUT = LIB95507.TESTING_LAS_PREDICTED_DS; /*Location of output dataset */
+
+QUIT;
+
+
+/*Report generation procedure starts here */
+PROC PRINT DATA = LIB95507.TESTING_LAS_PREDICTED_DS n= 'Number of Applicants: '
+noobs label;
+var sme_loan_id_no gender loan_amount;
+
+label gender = 'Gender Name';
+label sme_loan_id_no = 'Loan ID';
+label loan_amount = 'Loan Amount (RM) ';
+TITLE 'Summary Report of loan applicants as of '&SYSDATE;
+RUN;
+/* Report generation procedure ends here */
+
+
+/* 9.1.2 Generation of a report using SAS ODS - Output Delivery/Display System
+This report displays the details of the loan approval status predicted */
+
+ODS HTML CLOSE;
+ODS PDF CLOSE;
+/* Determine the physical location of pdf */
+ODS PDF FILE = "/home/u64354547/MYDAP_PROJECT_JAN2026/loan_aproval_status_APU.pdf";
+OPTIONS NODATE;
+TITLE1 ' Predicted Bank Loan Approval Status';
+TITLE2 'SME,LFI';
+
+/*Generating the report */
+PROC REPORT DATA = LIB95507.TESTING_LAS_PREDICTED_DS NOWINDOWS;
+BY sme_loan_id_no;
+DEFINE sme_loan_id_no / GROUP 'Unique Id';
+DEFINE gender / GROUP 'Gender Name';
+DEFINE marital_status / GROUP 'Marriage Status';
+DEFINE family_members / GROUP 'Number of Family Members';
+DEFINE qualification / GROUP 'Educational Qualification';
+DEFINE employment / GROUP 'Applicant Is Employed';
+DEFINE candidate_income / GROUP "Applicant's Monthly Income";
+DEFINE guarantee_income / GROUP "Co-Applicant's Monthly Income";
+DEFINE loan_amount / GROUP 'Loan Amount';
+DEFINE loan_duration / GROUP 'Loan Duration';
+DEFINE loan_history / GROUP 'Loan History';
+DEFINE loan_location / GROUP 'Loan Location';
+FOOTNOTE '----- End of Report -----';
+RUN;
+
+/* 9.2.1 Generation of a complex SAS report using SAS Macro
+with personalised message for each loan applicants */
+
+/*** Report generation procedure starts here
+Using LET (to define a variable), SAS Macro,
+and IF ELSE IF THEN Conditions to generate a complex report (1) ***/
+
+/*SAS MacroTstarts here */
+
+OPTIONS MCOMPILENOTE=ALL;
+%MACRO MACRO_LASP_LOC_WISE_REPORT();
+%LET ploan_location = "CITY";
+%IF &ploan_location = "CITY" %THEN
+	%DO;
+	%IF %SYSFUNC(EXIST(LIB95507.LASP_CITY_DS)) %THEN
+%DO;
+
+PROC SQL;
+DROP TABLE LIB95507.LASP_CITY_DS;
+RUN;
+%END; /*This step is to identify and remove the previous version of this DS if it exists*/
+
+PROC SQL;
+			CREATE TABLE LIB95507.LASP_CITY_DS AS
+			SELECT l.sme_loan_id_no AS Unique_Loan_Id, /* User defined variable */
+			CASE WHEN  UPCASE(l.gender) = 'MALE' THEN 'M'
+				 WHEN  UPCASE(l.gender) = 'FEMALE' THEN 'F'
+				 ELSE 'N/A'
+			END AS Gender_Short_Name, /* User defined variable */
+
+			CASE WHEN UPCASE(l.gender) = 'MALE' AND l.loan_history = 1 THEN
+						'He is a good applicant; He has settled his past loan(s) on time.'
+				 WHEN UPCASE(l.gender) = 'MALE' AND l.loan_history = 0 THEN
+						'He is not a good applicant; He has not settled his past loan(s) on time.'	
+				 WHEN UPCASE(l.gender) = 'FEMALE' AND l.loan_history = 1 THEN
+						'She is a good applicant; She has settled her past loan(s) on time.'							
+				 WHEN UPCASE(l.gender) = 'FEMALE' AND l.loan_history = 0 THEN
+						'She is not a good applicant; She has not settled her past loan(s) on time.'
+
+				 ELSE 'N/A'
+
+			END AS Remarks /* User defined variable */
+
+			FROM LIB95507.TESTING_LAS_PREDICTED_DS l
+
+			WHERE UPCASE(l.loan_location) = &ploan_location;
+
+		RUN;
+
+		TITLE1 'Complex Report as of ' &SYSDATE;
+
+		TITLE2 'Details of the Loan Applicants from ' &ploan_location;
+
+		PROC PRINT DATA  = LIB95507.LASP_CITY_DS;
+
+			VAR Unique_Loan_Id Gender_Short_Name Remarks;
+
+		RUN;
+
+	%END; /* This END is for CITY */
+	
+%MEND MACRO_LASP_LOC_WISE_REPORT;
+
+/*SAS Macro ends here */
+ 
+/* Call the SAS Macro - MACRO_LASP_LOC_WISE_REPORT*/
+
+%MACRO_LASP_LOC_WISE_REPORT();
+ 
+ 
+/*************************************************************
+
+Generation of a simple bar chart 
+
+		displaying breakdown of genders by loan location
+
+**************************************************************/
+
+TITLE 'Gender breakdown by loan location';
+ 
+PROC SGPLOT DATA = LIB95507.TESTING_LAS_PREDICTED_DS;
+VBAR gender / GROUP = loan_location GROUPDISPLAY = CLUSTER;
+Label gender = 'Gender';
+Label loan_location = 'Loan Location';
+RUN;
+ 
+/***************************************************************************
+
+Generation of a pie chart showing the breakdown of predicted loan approval status
+
+		p/s: A pie-chart represents different variable values 
+
+		as slices of a circle with different colours
+
+****************************************************************************/
+ 
+TITLE 'Predicted Loan Approval Status';
+ 
+PROC GCHART DATA = LIB95507.TESTING_LAS_PREDICTED_DS;
+ 
+PIE3D I_LOAN_APPROVAL_STATUS;
+ 
+RUN;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
